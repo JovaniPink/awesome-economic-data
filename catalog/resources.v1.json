@@ -294,7 +294,7 @@
         ],
         "publisher": "CareJobs.Now Healthcare Job Pay"
       },
-      "summary": "Publishes daily hourly pay posted on US healthcare employers' open job listings by kind of job, read from about 270 employers' career sites under CC BY 4.0; advertised ranges are offers rather than pay received, and only kinds of job with posted rates from at least three employers are included.",
+      "summary": "Publishes daily hourly pay posted on US healthcare employers' open job listings by kind of job, read from employers' career sites under CC BY 4.0; advertised ranges are offers rather than pay received, and only kinds of job with posted rates from at least three employers are included. The site also sells paid tiers and says some of its links earn it a commission.",
       "title": "CareJobs.Now Healthcare Job Pay",
       "visibility": "public"
     },
@@ -343,7 +343,7 @@
         ],
         "publisher": "ClockInToday No-Interview Jobs Dataset"
       },
-      "summary": "Publishes a free CC BY 4.0 table of stated entry requirements, payout terms and advertised or third-party pay figures for curated US gig and no-interview platforms, with publisher-stated monthly rechecks; coverage changes and the records describe platform terms, not hiring volumes or earnings received.",
+      "summary": "Publishes a free CC BY 4.0 table of stated entry requirements, payout terms and advertised or third-party pay figures for curated US gig and no-interview platforms, with publisher-stated monthly rechecks; coverage changes and the records describe platform terms, not hiring volumes or earnings received. The publisher says it may earn a fee when readers sign up through some links.",
       "title": "ClockInToday No-Interview Jobs Dataset",
       "visibility": "public"
     },
@@ -441,7 +441,7 @@
         ],
         "publisher": "Truflation US Aggregate Inflation"
       },
-      "summary": "Provides a daily model-based inflation estimate whose basket and methodology differ from official CPI.",
+      "summary": "Provides a daily inflation index built from observed prices across many data sources, with a basket and methodology that differ from official CPI; API access is gated, and the page links to a prediction market.",
       "title": "Truflation US Aggregate Inflation",
       "visibility": "public"
     },
@@ -893,7 +893,7 @@
       },
       "editorialStatus": "published",
       "evidenceStatus": "unreviewed",
-      "id": "awesome-economic-data:source:r-2887e73813f79807",
+      "id": "awesome-economic-data:source:r-4fbc9175e3bc4e84",
       "kind": "source",
       "legacyIds": [],
       "limitations": [
@@ -924,15 +924,15 @@
       "source": {
         "accessStatus": "unknown",
         "authorityRole": "unknown",
-        "canonicalUrl": "https://www.eia.gov/electricity/sales_revenue_price/",
+        "canonicalUrl": "https://www.eia.gov/electricity/data/eia861/",
         "license": "Resource-specific terms apply; catalog inclusion grants no license.",
         "methodologyWarnings": [
           "Review the publisher methodology, access conditions, license, retrieval date, review date, and as-of meaning before use."
         ],
-        "publisher": "EIA Electricity Prices and Bills"
+        "publisher": "EIA-861 Electricity Sales and Revenue Data"
       },
-      "summary": "Publishes annual electricity sales, revenues, average prices, and residential bills in spreadsheets; bills reflect consumption as well as unit prices and exclude other utilities.",
-      "title": "EIA Electricity Prices and Bills",
+      "summary": "Annual utility-level electricity sales, revenue, and customer counts by state and customer class from Form EIA-861, the source data behind EIA's discontinued sales, revenue, and price tables; average prices and bills must be derived and reflect consumption as well as unit prices.",
+      "title": "EIA-861 Electricity Sales and Revenue Data",
       "visibility": "public"
     },
     {
@@ -1029,7 +1029,7 @@
         ],
         "publisher": "Apartment List National Rent Data"
       },
-      "summary": "Publishes monthly asking-rent estimates with metro-level cuts and downloadable time series.",
+      "summary": "Publishes monthly rent estimates based on transacted prices for rented units, not list prices for vacant units, with metro-level cuts and downloadable time series on a linked data page.",
       "title": "Apartment List National Rent Data",
       "visibility": "public"
     },
@@ -1911,7 +1911,7 @@
         ],
         "publisher": "Fibre Box Association Data and Research"
       },
-      "summary": "Publishes U.S. corrugated-industry shipment and capacity statistics as packaging-demand context.",
+      "summary": "U.S. corrugated-industry research page; detailed shipment and capacity data go to member companies, and non-members can buy some reports.",
       "title": "Fibre Box Association Data and Research",
       "visibility": "public"
     },
@@ -3098,7 +3098,7 @@
       },
       "editorialStatus": "published",
       "evidenceStatus": "unreviewed",
-      "id": "awesome-economic-data:source:r-115d5dca93cb7c61",
+      "id": "awesome-economic-data:source:r-84f74fc1d149e831",
       "kind": "source",
       "legacyIds": [],
       "limitations": [
@@ -3129,7 +3129,7 @@
       "source": {
         "accessStatus": "unknown",
         "authorityRole": "unknown",
-        "canonicalUrl": "https://blackmarble.gsfc.nasa.gov/",
+        "canonicalUrl": "https://www.earthdata.nasa.gov/data/projects/black-marble",
         "license": "Resource-specific terms apply; catalog inclusion grants no license.",
         "methodologyWarnings": [
           "Review the publisher methodology, access conditions, license, retrieval date, review date, and as-of meaning before use."
@@ -3183,10 +3183,10 @@
         "methodologyWarnings": [
           "Review the publisher methodology, access conditions, license, retrieval date, review date, and as-of meaning before use."
         ],
-        "publisher": "Using Satellite Imagery to Understand and Promote Sustainable Development"
+        "publisher": "Using Neural Networks to Predict Microspatial Economic Growth"
       },
-      "summary": "Evaluates machine-learning methods that infer local economic conditions from daytime satellite imagery.",
-      "title": "Using Satellite Imagery to Understand and Promote Sustainable Development",
+      "summary": "Khachiyan et al. (AER: Insights, 2022) train neural networks on daytime satellite imagery to predict local economic growth.",
+      "title": "Using Neural Networks to Predict Microspatial Economic Growth",
       "visibility": "public"
     },
     {
@@ -3381,7 +3381,7 @@
         ],
         "publisher": "RMM Pricing Transparency Dataset"
       },
-      "summary": "Publishes a CC BY 4.0 snapshot of 14 remote-monitoring products' public price visibility and one-technician subscription scenarios at 10, 50, 100 and 500 endpoints; Nizlo maintains the dataset and is one compared product, vendor pages were checked from October 30 to November 2, 2026, and the cross-section is neither transaction data nor a representative software-price index.",
+      "summary": "Publishes a CC BY 4.0 snapshot of 14 remote-monitoring products' public price visibility and one-technician subscription scenarios at 10, 50, 100 and 500 endpoints; Nizlo maintains the dataset and is one compared product, the corrected December 9, 2026 snapshot checked vendor pages from October 30 to December 9, 2026, the page promotes Nizlo trials, and the cross-section is neither transaction data nor a representative software-price index.",
       "title": "RMM Pricing Transparency Dataset",
       "visibility": "public"
     },
