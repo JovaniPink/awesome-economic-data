@@ -60,7 +60,7 @@ Measures of hiring, advertised pay, and received earnings with different worker 
 
 Fast-moving price measures that lead or complement CPI and PCE.
 
-- [Truflation US Aggregate Inflation](https://truflation.com/marketplace/us-inflation-rate) - Provides a daily inflation index built from observed prices across many data sources, with a basket and methodology that differ from official CPI; API access is gated, and the page links to a prediction market.
+- [Truflation US Aggregate Inflation](https://truflation.com/marketplace/us-inflation-rate) - Provides a daily inflation index that combines observed prices from many data sources with some modeled components, using a basket and methodology that differ from official CPI; API access is gated, and the page links to a prediction market.
 - [Manheim Used Vehicle Value Index](https://site.manheim.com/en/services/consulting/used-vehicle-value-index.html) - Tracks wholesale used-vehicle prices that can lead the used-vehicle component of CPI.
 - [Visa Spending Momentum Index on FRED](https://fred.stlouisfed.org/release?rid=736) - Reports a monthly card-spending momentum index derived from Visa payments data.
 - [Copper Futures](https://www.cmegroup.com/markets/metals/base/copper.html) - Provides market pricing commonly used as a noisy signal of global industrial demand.

@@ -441,7 +441,7 @@
         ],
         "publisher": "Truflation US Aggregate Inflation"
       },
-      "summary": "Provides a daily inflation index built from observed prices across many data sources, with a basket and methodology that differ from official CPI; API access is gated, and the page links to a prediction market.",
+      "summary": "Provides a daily inflation index that combines observed prices from many data sources with some modeled components, using a basket and methodology that differ from official CPI; API access is gated, and the page links to a prediction market.",
       "title": "Truflation US Aggregate Inflation",
       "visibility": "public"
     },
@@ -889,7 +889,7 @@
     {
       "corrections": [],
       "dates": {
-        "createdAt": "2026-08-30"
+        "createdAt": "2026-12-15"
       },
       "editorialStatus": "published",
       "evidenceStatus": "unreviewed",
@@ -3094,7 +3094,7 @@
     {
       "corrections": [],
       "dates": {
-        "createdAt": "2026-08-30"
+        "createdAt": "2026-12-15"
       },
       "editorialStatus": "published",
       "evidenceStatus": "unreviewed",

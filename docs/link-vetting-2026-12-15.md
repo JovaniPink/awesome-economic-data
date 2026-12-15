@@ -6,7 +6,7 @@ Every README link (132) was opened once on 2026-12-15 and checked for liveness, 
 
 - CareJobs.Now: the site sells paid tiers and says some links earn it a commission; the employer count in the description was out of date and is dropped.
 - ClockInToday: the publisher says it may earn a fee when readers sign up through some links.
-- Truflation: the index is built from observed prices, not a model; API access is gated and the page links to a prediction market.
+- Truflation: the index combines observed prices with some modeled components, so the old "model-based estimate" wording and a pure "observed prices" wording would both mislead; API access is gated and the page links to a prediction market.
 - EIA electricity prices and bills: EIA discontinued the product and points to the Form EIA-861 data files, which this entry now links.
 - Apartment List: estimates reflect transacted rents for rented units, not asking rents.
 - Fibre Box Association: detailed data go to member companies; non-members can buy some reports.
