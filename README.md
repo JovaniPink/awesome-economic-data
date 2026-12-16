@@ -52,15 +52,15 @@ Measures of hiring, advertised pay, and received earnings with different worker 
 - [Indeed Wage Tracker](https://github.com/hiring-lab/indeed-wage-tracker) - Publishes monthly year-over-year growth in advertised wages by country and occupational sector as CC BY 4.0 CSVs; matches job-title, region, and salary-type cells rather than workers, is not seasonally adjusted, and measures offers rather than actual payroll earnings.
 - [Gusto Real Time Economic Data](https://gusto.com/resources/gusto-insights/real-time-economic-data) - Publishes monthly hiring, average hourly earnings, and new-hire pay indicators from actual payroll records at U.S. businesses with 1-49 employees, with dashboard CSV downloads; QCEW and Census business-age weighting, seasonal adjustment, platform coverage, and revisions limit interpretation as an independent national benchmark, and an open redistribution license has not been established.
 - [Square Payroll Index](https://squareup.com/us/en/the-bottom-line/tools/square-payroll-index) - Reports retail and restaurant payroll wages and hourly earnings including tips and overtime; the embedded overall-earnings chart offers a CSV verified through November 2024, with geographic weighting and no seasonal adjustment, so that export does not establish current coverage or an open reuse license.
-- [CareJobs.Now Healthcare Job Pay](https://carejobs.now/data) - Publishes daily hourly pay posted on US healthcare employers' open job listings by kind of job, read from about 270 employers' career sites under CC BY 4.0; advertised ranges are offers rather than pay received, and only kinds of job with posted rates from at least three employers are included.
-- [ClockInToday No-Interview Jobs Dataset](https://clockintoday.com/report/) - Publishes a free CC BY 4.0 table of stated entry requirements, payout terms and advertised or third-party pay figures for curated US gig and no-interview platforms, with publisher-stated monthly rechecks; coverage changes and the records describe platform terms, not hiring volumes or earnings received.
+- [CareJobs.Now Healthcare Job Pay](https://carejobs.now/data) - Publishes daily hourly pay posted on US healthcare employers' open job listings by kind of job, read from employers' career sites under CC BY 4.0; advertised ranges are offers rather than pay received, and only kinds of job with posted rates from at least three employers are included. The site also sells paid tiers and says some of its links earn it a commission.
+- [ClockInToday No-Interview Jobs Dataset](https://clockintoday.com/report/) - Publishes a free CC BY 4.0 table of stated entry requirements, payout terms and advertised or third-party pay figures for curated US gig and no-interview platforms, with publisher-stated monthly rechecks; coverage changes and the records describe platform terms, not hiring volumes or earnings received. The publisher says it may earn a fee when readers sign up through some links.
 - [Fliar BI Global Salary Data by Skill and Role](https://huggingface.co/datasets/HarshitKZ/skill-salary-percentiles-global) - Publishes a one-time CC BY-NC 4.0 sample of 100,060 of 620,752 job postings with stated pay in 55 countries from January 2024 to June 2026, annualised to US dollars at fixed exchange rates; posted offers with uneven country coverage, not earnings received.
 
 ## Prices & Inflation
 
 Fast-moving price measures that lead or complement CPI and PCE.
 
-- [Truflation US Aggregate Inflation](https://truflation.com/marketplace/us-inflation-rate) - Provides a daily model-based inflation estimate whose basket and methodology differ from official CPI.
+- [Truflation US Aggregate Inflation](https://truflation.com/marketplace/us-inflation-rate) - Provides a daily inflation index that combines observed prices from many data sources with some modeled components, using a basket and methodology that differ from official CPI; API access is gated, and the page links to a prediction market.
 - [Manheim Used Vehicle Value Index](https://site.manheim.com/en/services/consulting/used-vehicle-value-index.html) - Tracks wholesale used-vehicle prices that can lead the used-vehicle component of CPI.
 - [Visa Spending Momentum Index on FRED](https://fred.stlouisfed.org/release?rid=736) - Reports a monthly card-spending momentum index derived from Visa payments data.
 - [Copper Futures](https://www.cmegroup.com/markets/metals/base/copper.html) - Provides market pricing commonly used as a noisy signal of global industrial demand.
@@ -70,14 +70,14 @@ Fast-moving price measures that lead or complement CPI and PCE.
 - [USDA ERS Food Price Outlook](https://www.ers.usda.gov/data-products/food-price-outlook) - Publishes monthly food CPI/PPI forecasts, observed price changes, and CSV/XLSX history; distinguish forecasts from observations and revised-method historical reconstructions from originally published forecasts in the separate archive.
 - [Pergola Price Index](https://thepergolakit.com/pergola-price-index/) - Publishes quarterly summary statistics (median, quartiles, minimum and maximum dollars per square foot) of US pergola kit list prices, with a CC BY 4.0 CSV and methodology; a company-published snapshot of advertised prices from 73 sellers, it does not measure transaction prices or overall household costs.
 - [Open Prices](https://huggingface.co/datasets/openfoodfacts/open-prices) - Provides community-contributed dated product prices and proof metadata in Parquet under ODbL; irregular observations and geographic selection prevent assuming a representative U.S. price index.
-- [EIA Electricity Prices and Bills](https://www.eia.gov/electricity/sales_revenue_price/) - Publishes annual electricity sales, revenues, average prices, and residential bills in spreadsheets; bills reflect consumption as well as unit prices and exclude other utilities.
+- [EIA-861 Electricity Sales and Revenue Data](https://www.eia.gov/electricity/data/eia861/) - Annual utility-level electricity sales, revenue, and customer counts by state and customer class from Form EIA-861, the source data behind EIA's discontinued sales, revenue, and price tables; average prices and bills must be derived and reflect consumption as well as unit prices.
 - [ek litre Pakistan Fuel Prices](https://eklitre.pk/data/) - Publishes Pakistan's notified pump prices for petrol, diesel, kerosene and light diesel oil since 2006, and the regulator OGRA's per-litre price build-up since July 2026, as CSV, JSON and a keyless API under CC BY 4.0; each figure cites an archived source document, and where the distributor's own archive gives conflicting prices for a date they are flagged rather than resolved.
 
 ## Housing & Shelter
 
 Asking-rent series and housing-supply data describe different aspects of shelter costs and availability.
 
-- [Apartment List National Rent Data](https://www.apartmentlist.com/research/national-rent-data) - Publishes monthly asking-rent estimates with metro-level cuts and downloadable time series.
+- [Apartment List National Rent Data](https://www.apartmentlist.com/research/national-rent-data) - Publishes monthly rent estimates based on transacted prices for rented units, not list prices for vacant units, with metro-level cuts and downloadable time series on a linked data page.
 - [Zillow Data](https://www.zillow.com/research/data/) - Provides ZORI repeat-rent estimates and other housing datasets with published methodology.
 - [Census Characteristics of New Housing](https://www.census.gov/construction/chars/index.html) - Publishes annual Survey of Construction tables and microdata on new-home size, features, and prices; new construction does not represent the entire housing stock or establish affordability near jobs.
 
@@ -115,7 +115,7 @@ Freight, port, rail, and packaging measures that can move before retail-sales re
 - [AAR Rail Traffic Data Center](https://www.aar.org/data-center/) - Publishes weekly U.S. rail carload and intermodal counts by commodity.
 - [Port of Los Angeles Container Statistics](https://www.portoflosangeles.org/business/statistics/container-statistics) - Provides monthly loaded and empty container volumes for the Port of Los Angeles.
 - [DAT Trendlines](https://www.dat.com/trendlines) - Reports weekly truckload spot rates and load-to-truck ratios as freight-market signals.
-- [Fibre Box Association Data and Research](https://www.fibrebox.org/data-and-research) - Publishes U.S. corrugated-industry shipment and capacity statistics as packaging-demand context.
+- [Fibre Box Association Data and Research](https://www.fibrebox.org/data-and-research) - U.S. corrugated-industry research page; detailed shipment and capacity data go to member companies, and non-members can buy some reports.
 - [Corrugated and Solid Fiber Box Manufacturing PPI](https://fred.stlouisfed.org/series/PCU322211322211P) - Provides the BLS producer price index for corrugated and solid fiber box manufacturing.
 - [Paper and Paperboard Mills Industrial Production](https://fred.stlouisfed.org/series/IPG3221N) - Provides the Federal Reserve industrial production index for paper and paperboard mills.
 
@@ -170,8 +170,8 @@ Fund disclosures, funding benchmarks, mixed-source indicators, and constructed r
 Satellite-derived measures and research methods that help fill local data gaps.
 
 - [VIIRS Nighttime Lights](https://eogdata.mines.edu/products/vnl/) - Provides nighttime-light composites that researchers use as a noisy proxy for regional activity.
-- [NASA Black Marble](https://blackmarble.gsfc.nasa.gov/) - Provides daily nighttime-light products used for disaster, recovery, and economic-activity research.
-- [Using Satellite Imagery to Understand and Promote Sustainable Development](https://www.aeaweb.org/articles?id=10.1257/aeri.20210422) - Evaluates machine-learning methods that infer local economic conditions from daytime satellite imagery.
+- [NASA Black Marble](https://www.earthdata.nasa.gov/data/projects/black-marble) - Provides daily nighttime-light products used for disaster, recovery, and economic-activity research.
+- [Using Neural Networks to Predict Microspatial Economic Growth](https://www.aeaweb.org/articles?id=10.1257/aeri.20210422) - Khachiyan et al. (AER: Insights, 2022) train neural networks on daytime satellite imagery to predict local economic growth.
 
 ## Behavioral & Company Proxies
 
@@ -180,7 +180,7 @@ Indirect and company-specific signals that should be treated as context rather t
 - [Lipstick Effect Research](https://www.sciencedirect.com/science/article/abs/pii/S2214804319304884) - Examines the debated hypothesis that some consumers shift toward small luxury purchases during economic stress.
 - [FirstCash Investor Relations](https://investors.firstcash.com/) - Provides company filings and results that can offer a narrow, company-specific view of pawn lending and retail activity.
 - [EZCORP Investor Relations](https://www.ezcorp.com/investor-relations) - Provides company filings and results that can offer a second narrow view of pawn lending and retail activity.
-- [RMM Pricing Transparency Dataset](https://izikipizi.github.io/nizlo-msp-operations-resources/public-rmm-pricing-dataset.html) - Publishes a CC BY 4.0 snapshot of 14 remote-monitoring products' public price visibility and one-technician subscription scenarios at 10, 50, 100 and 500 endpoints; Nizlo maintains the dataset and is one compared product, vendor pages were checked from October 30 to November 2, 2026, and the cross-section is neither transaction data nor a representative software-price index.
+- [RMM Pricing Transparency Dataset](https://izikipizi.github.io/nizlo-msp-operations-resources/public-rmm-pricing-dataset.html) - Publishes a CC BY 4.0 snapshot of 14 remote-monitoring products' public price visibility and one-technician subscription scenarios at 10, 50, 100 and 500 endpoints; Nizlo maintains the dataset and is one compared product, the corrected December 9, 2026 snapshot checked vendor pages from October 30 to December 9, 2026, the page promotes Nizlo trials, and the cross-section is neither transaction data nor a representative software-price index.
 - [Reboot Hub Listed Drone Prices](https://reboot-hub.com/pages/reboot-hub-data) - Publishes a free CC BY 4.0 Q3 2026 snapshot of 43 model-level listed-price aggregates covering 251 catalog configurations, with versioned updates rather than a fixed release cadence; one retailer's asking prices are not transactions or a representative market index.
 
 ## Composite Trackers
