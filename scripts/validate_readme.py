@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Final, TypeAlias
@@ -81,6 +82,63 @@ def _non_ascii_code_points(text: str) -> tuple[str, ...]:
     )
 
 
+def _section_slug(heading: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
+
+
+def _normalized_url(url: str) -> str:
+    parts = urllib.parse.urlsplit(url)
+    host = (parts.hostname or "").lower().rstrip(".")
+    if host.startswith("www."):
+        host = host[4:]
+    path = re.sub(r"/index\.html?$", "", parts.path.rstrip("/")).rstrip("/") or "/"
+    return f"{host}{path}?{parts.query}"
+
+
+def _is_valid_https_url(url: str) -> bool:
+    if any(ord(char) <= 0x20 or ord(char) >= 0x7F for char in url):
+        return False
+    try:
+        parts = urllib.parse.urlsplit(url)
+        port = parts.port
+    except ValueError:
+        return False
+    host = (parts.hostname or "").lower().rstrip(".")
+    return bool(
+        parts.scheme == "https"
+        and host
+        and "." in host
+        and "" not in host.split(".")
+        and parts.username is None
+        and parts.password is None
+        and "@" not in parts.netloc
+        and "%" not in parts.netloc
+        and "\\" not in parts.netloc
+        and port in (None, 443)
+    )
+
+
+def _check_repo_file(repository_root: Path, relative_path: str) -> str | None:
+    rel = Path(relative_path)
+    if rel.is_absolute() or ".." in rel.parts:
+        return "escapes repository root"
+    current = repository_root
+    for part in rel.parts:
+        current = current / part
+        if current.is_symlink():
+            return "must not use a symlink"
+    root_resolved = repository_root.resolve()
+    try:
+        resolved = current.resolve()
+    except OSError:
+        return "points to missing file"
+    if not resolved.is_relative_to(root_resolved):
+        return "escapes repository root"
+    if not current.is_file():
+        return "points to missing file"
+    return None
+
+
 def validate_document(text: str, repository_root: Path) -> ValidationResult:
     errors: list[str] = []
     lines = text.splitlines()
@@ -111,6 +169,29 @@ def validate_document(text: str, repository_root: Path) -> ValidationResult:
     if duplicates:
         errors.append(f"duplicate level-two sections: {', '.join(duplicates)}")
 
+    seen_anchors: dict[str, str] = {}
+    seen_slugs: dict[str, str] = {}
+    for title in section_titles:
+        anchor = github_anchor(title)
+        if not anchor:
+            errors.append(f"level-two section produces empty anchor: {title!r}")
+        elif anchor in seen_anchors and seen_anchors[anchor] != title:
+            errors.append(
+                f"duplicate section anchor '#{anchor}' for '{seen_anchors[anchor]}' and '{title}'"
+            )
+        else:
+            seen_anchors.setdefault(anchor, title)
+        if title != "Contents" and title not in EXCLUDED_CONTENTS_SECTIONS:
+            slug = _section_slug(title)
+            if not slug:
+                errors.append(f"catalog section produces empty topic slug: {title!r}")
+            elif slug in seen_slugs and seen_slugs[slug] != title:
+                errors.append(
+                    f"duplicate section slug '{slug}' for '{seen_slugs[slug]}' and '{title}'"
+                )
+            else:
+                seen_slugs.setdefault(slug, title)
+
     contents_entries: list[ContentsEntry] = []
     if sections and sections[0][0] == "Contents":
         contents_start = sections[0][1]
@@ -139,6 +220,7 @@ def validate_document(text: str, repository_root: Path) -> ValidationResult:
 
     resource_count = 0
     seen_urls: dict[str, int] = {}
+    seen_normalized_urls: dict[str, int] = {}
     for line_number, line in enumerate(lines, start=1):
         match = RESOURCE_ENTRY_RE.fullmatch(line)
         if not match:
@@ -154,6 +236,8 @@ def validate_document(text: str, repository_root: Path) -> ValidationResult:
         description = match.group(3)
         if not url.startswith("https://"):
             errors.append(f"line {line_number}: resource URL must use HTTPS: {url}")
+        elif not _is_valid_https_url(url):
+            errors.append(f"line {line_number}: invalid resource URL: {url}")
         if url in seen_urls:
             errors.append(
                 f"line {line_number}: duplicate resource URL first used on line {seen_urls[url]}: "
@@ -161,6 +245,15 @@ def validate_document(text: str, repository_root: Path) -> ValidationResult:
             )
         else:
             seen_urls[url] = line_number
+            if _is_valid_https_url(url):
+                norm = _normalized_url(url)
+                if norm in seen_normalized_urls:
+                    errors.append(
+                        f"line {line_number}: duplicate normalized resource URL first used on line "
+                        f"{seen_normalized_urls[norm]}: {url}"
+                    )
+                else:
+                    seen_normalized_urls[norm] = line_number
         if not description:
             errors.append(f"line {line_number}: resource entry must include a description")
             continue
@@ -176,11 +269,16 @@ def validate_document(text: str, repository_root: Path) -> ValidationResult:
         if target.startswith(("https://", "http://", "mailto:", "#")):
             continue
         path = target.split("#", 1)[0]
-        if path and not (repository_root / path).is_file():
-            errors.append(f"relative link for '{label}' points to missing file: {path}")
+        if path:
+            problem = _check_repo_file(repository_root, path)
+            if problem is not None:
+                errors.append(f"relative link for '{label}' {problem}: {path}")
 
     for required_file in REQUIRED_FILES:
-        if not (repository_root / required_file).is_file():
+        problem = _check_repo_file(repository_root, required_file)
+        if problem == "must not use a symlink":
+            errors.append(f"required repository file must not be a symlink: {required_file}")
+        elif problem is not None:
             errors.append(f"required repository file is missing: {required_file}")
 
     return ValidationResult(
@@ -191,7 +289,27 @@ def validate_document(text: str, repository_root: Path) -> ValidationResult:
 
 
 def validate_readme(readme_path: Path) -> ValidationResult:
-    return validate_document(readme_path.read_text(encoding="utf-8"), readme_path.parent)
+    if readme_path.is_symlink():
+        return ValidationResult(
+            errors=(f"README path must not be a symlink: {readme_path}",),
+            resource_count=0,
+            contents_count=0,
+        )
+    if not readme_path.is_file():
+        return ValidationResult(
+            errors=(f"README file is missing or not a regular file: {readme_path}",),
+            resource_count=0,
+            contents_count=0,
+        )
+    try:
+        text = readme_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        return ValidationResult(
+            errors=(f"could not read {readme_path}: {error}",),
+            resource_count=0,
+            contents_count=0,
+        )
+    return validate_document(text, readme_path.parent)
 
 
 def parse_args() -> argparse.Namespace:

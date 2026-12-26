@@ -9,6 +9,7 @@ from scripts.validate_readme import (
     RESOURCE_ENTRY_RE,
     github_anchor,
     validate_document,
+    validate_readme,
 )
 
 CatalogEntry: TypeAlias = tuple[str, str, str]
@@ -528,6 +529,74 @@ class DocumentValidationTests(unittest.TestCase):
 
         self.assertTrue(result.errors)
         self.assertEqual(result.resource_count, 0)
+
+    def test_rejects_traversal_and_symlink_relative_links_and_required_files(self) -> None:
+        with tempfile.TemporaryDirectory() as outside_dir:
+            outside = Path(outside_dir) / "outside.md"
+            outside.write_text("outside", encoding="utf-8")
+            (self.root / "escape.md").symlink_to(outside)
+            (self.root / "LICENSE").unlink()
+            (self.root / "LICENSE").symlink_to(outside)
+            invalid = (
+                VALID_README
+                + "\n[Escape](escape.md)\n"
+                + "[Traversal](../outside.md)\n"
+                + "[Absolute](/etc/hosts)\n"
+            )
+
+            result = validate_document(invalid, self.root)
+
+            self.assertTrue(any("must not use a symlink" in error for error in result.errors))
+            self.assertTrue(any("escapes repository root" in error for error in result.errors))
+            self.assertTrue(
+                any("required repository file must not be a symlink: LICENSE" in error for error in result.errors)
+            )
+
+    def test_validate_readme_handles_symlink_missing_and_invalid_utf8_cleanly(self) -> None:
+        missing = validate_readme(self.root / "MISSING.md")
+        self.assertTrue(any("missing or not a regular file" in error for error in missing.errors))
+
+        bad_utf8 = self.root / "BAD.md"
+        bad_utf8.write_bytes(b"\xff\xfe")
+        utf8_result = validate_readme(bad_utf8)
+        self.assertTrue(any("could not read" in error for error in utf8_result.errors))
+
+        real_readme = self.root / "REAL.md"
+        real_readme.write_text(VALID_README, encoding="utf-8")
+        sym_readme = self.root / "SYM.md"
+        sym_readme.symlink_to(real_readme)
+        sym_result = validate_readme(sym_readme)
+        self.assertTrue(any("must not be a symlink" in error for error in sym_result.errors))
+
+    def test_rejects_duplicate_anchors_empty_slugs_normalized_duplicates_and_bad_urls(self) -> None:
+        invalid = (
+            "# Awesome Test [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)\n\n"
+            "Catalog structure reviewed: August 2026.\n\n"
+            "## Contents\n\n"
+            "- [Data & Stats](#data--stats)\n"
+            "- [Data  Stats](#data--stats)\n"
+            "- [---](#---)\n\n"
+            "## Data & Stats\n\n"
+            "- [First](https://www.Example.com/data/) - First source.\n"
+            "- [Second](https://example.com/data) - Second spelling.\n"
+            "- [Third](https://example.com/data/index.html) - Index spelling.\n"
+            "- [Empty](https:///path) - Missing host.\n"
+            "- [Creds](https://user:pass@example.com/) - Has credentials.\n"
+            "- [Port](https://example.com:8443/api) - Nonstandard port.\n\n"
+            "## Data  Stats\n\n"
+            "## ---\n"
+        )
+
+        result = validate_document(invalid, self.root)
+
+        self.assertTrue(any("duplicate section anchor" in error for error in result.errors))
+        self.assertTrue(any("empty topic slug" in error for error in result.errors))
+        self.assertEqual(
+            sum(1 for error in result.errors if "duplicate normalized resource URL" in error), 2
+        )
+        self.assertGreaterEqual(
+            sum(1 for error in result.errors if "invalid resource URL" in error), 3
+        )
 
 
 class ReleaseSourceContractTests(unittest.TestCase):

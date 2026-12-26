@@ -118,6 +118,50 @@ class SourceAdmissionTests(unittest.TestCase):
         candidate["records"][0]["evidence"]["release"]["bundlePath"] = "catalog/evidence/other.json"
         self.assert_manifest_invalid(candidate, "qcew.release must link")
 
+    def test_bundle_rejects_duplicate_sources_duplicate_years_and_non_int_years(self) -> None:
+        dup_source = copy.deepcopy(self.bundle)
+        dup_source["sources"].append(copy.deepcopy(dup_source["sources"][0]))
+        self.assert_bundle_invalid(dup_source, "fixed BLS source set exactly once")
+
+        dup_year = copy.deepcopy(self.bundle)
+        dup_year["releaseYears"].append(copy.deepcopy(dup_year["releaseYears"][0]))
+        self.assert_bundle_invalid(dup_year, "2019-2024 reference year exactly once")
+
+        for bad_year in ([2019], True, 2019.0):
+            with self.subTest(bad_year=bad_year):
+                bad_bundle = copy.deepcopy(self.bundle)
+                bad_bundle["releaseYears"][0]["referenceYear"] = bad_year
+                self.assert_bundle_invalid(bad_bundle, "unsupported reference year")
+
+    def test_manifest_handles_unhashable_fields_and_null_index_source_without_crashing(self) -> None:
+        bad_key = copy.deepcopy(self.manifest)
+        bad_key["records"][0]["key"] = ["unhashable"]
+        self.assert_manifest_invalid(bad_key, "Unknown baseline record key")
+
+        bad_catalog_id = copy.deepcopy(self.manifest)
+        bad_catalog_id["records"][0]["catalogId"] = {"bad": True}
+        self.assert_manifest_invalid(bad_catalog_id, "catalogId must resolve")
+
+        bad_source_ids = copy.deepcopy(self.manifest)
+        bad_source_ids["records"][0]["evidence"]["release"]["sourceIds"] = [{"bad": True}]
+        self.assert_manifest_invalid(bad_source_ids, "qcew.release must cite")
+
+        bad_index = copy.deepcopy(self.index)
+        for resource in bad_index["resources"]:
+            if resource["id"] == self.manifest["records"][0]["catalogId"]:
+                resource["source"] = None
+        errors = validate_manifest(self.manifest, bad_index, self.bundle)
+        self.assertTrue(any("catalogId must resolve" in error for error in errors), errors)
+
+        for bad_resources in (None, 123, "not-a-list"):
+            with self.subTest(bad_resources=bad_resources):
+                non_list_index = {"projectId": "awesome-economic-data", "resources": bad_resources}
+                non_list_errors = validate_manifest(self.manifest, non_list_index, self.bundle)
+                self.assertTrue(
+                    any("catalogId must resolve" in error for error in non_list_errors),
+                    non_list_errors,
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
