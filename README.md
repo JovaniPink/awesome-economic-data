@@ -197,6 +197,7 @@ Multi-source dashboards and recurring composite indicators.
 - [Dallas Fed Weekly Economic Index](https://www.dallasfed.org/research/wei) - Models the common component of ten daily and weekly series, updates weekly, and scales the result to four-quarter GDP growth; weights and past values may be revised.
 - [Philadelphia Fed ADS Index](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ads) - Publishes a model-based daily business-conditions estimate plus real-time vintages; it combines inputs at mixed frequencies and is not a directly observed daily measure.
 - [Chicago Fed National Financial Conditions Index](https://www.chicagofed.org/research/data/nfci/current-data) - Publishes weekly NFCI and macroeconomically adjusted ANFCI composites from 105 financial indicators; historical values and weights can change with incoming data and revisions, so retain the release vintage.
+- [Trifecta Fear Gauge](https://trifectasignals.com/fear-gauge) - Publishes a daily 0-to-100 U.S. market sentiment composite with its six component readings, recent values, and history as a free keyless JSON feed after each market close; the composite's construction method is not published, so it is best used as a sentiment gauge rather than a reproducible index.
 
 ## Regional Economic Modeling Data
 
