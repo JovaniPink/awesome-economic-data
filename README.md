@@ -73,6 +73,7 @@ Fast-moving price measures that lead or complement CPI and PCE.
 - [Open Prices](https://huggingface.co/datasets/openfoodfacts/open-prices) - Provides community-contributed dated product prices and proof metadata in Parquet under ODbL; irregular observations and geographic selection prevent assuming a representative U.S. price index.
 - [EIA-861 Electricity Sales and Revenue Data](https://www.eia.gov/electricity/data/eia861/) - Annual utility-level electricity sales, revenue, and customer counts by state and customer class from Form EIA-861, the source data behind EIA's discontinued sales, revenue, and price tables; average prices and bills must be derived and reflect consumption as well as unit prices.
 - [ek litre Pakistan Fuel Prices](https://eklitre.pk/data/) - Publishes Pakistan's notified pump prices for petrol, diesel, kerosene and light diesel oil since 2006, and the regulator OGRA's per-litre price build-up since July 2026, as CSV, JSON and a keyless API under CC BY 4.0; each figure cites an archived source document, and where the distributor's own archive gives conflicting prices for a date they are flagged rather than resolved.
+- [Trifecta Inflation Categories](https://trifectasignals.com/inflation-rate) - Republishes BLS CPI-U indexes for eight major categories plus headline and core as a free keyless monthly JSON feed retrieved from FRED, with 1-month and 12-month percent changes computed from the published index levels; it is a republication of official CPI, not an independent price collection.
 
 ## Housing & Shelter
 
