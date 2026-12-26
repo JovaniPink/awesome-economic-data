@@ -99,6 +99,7 @@ Survey responses, credit aggregates, tax records, and utility payment events des
 - [EIA Utility Disconnections](https://www.eia.gov/analysis/requests/residential/utility/) - Provides downloadable utility-level monthly nonpayment notices, disconnections, and reconnections for 2024; this limited collection cannot establish a trend since 2020 or count unique affected households.
 - [Federal Reserve Survey of Consumer Finances](https://www.federalreserve.gov/econres/scfindex.htm) - Provides triennial household wealth and debt survey files, CSV extracts, and codebooks; weights and multiple imputations are essential, and broad age-group comparisons do not follow the same families.
 - [Census Survey of Income and Program Participation](https://www.census.gov/programs-surveys/sipp/data/datasets.html) - Offers annual public-use income, assets, benefits, and household-transition files with documentation; reference years differ from survey labels, and redesigns and attrition complicate historical comparisons.
+- [Trifecta Consumer Health](https://trifectasignals.com/consumer-health) - Publishes 44 U.S. household statistics on debt, delinquency, income, employment, spending, and credit conditions as a free keyless JSON feed, carrying each figure as its source agency published it; the agencies revise on their own schedules, and reference periods and frequencies differ across series.
 
 ## Unpaid Work & Civic Life
 
