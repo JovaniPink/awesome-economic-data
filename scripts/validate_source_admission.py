@@ -216,7 +216,7 @@ def validate_bundle(bundle: Any) -> list[str]:
             errors.append("QCEW evidence bundle must preserve its unsupported-claim boundary.")
 
     sources = bundle["sources"]
-    source_ids: set[str] = set()
+    source_ids: list[str] = []
     expected_source_ids = {
         "release-calendar",
         "technical-note",
@@ -239,14 +239,14 @@ def validate_bundle(bundle: Any) -> list[str]:
             if not _is_text(source["id"]):
                 errors.append("QCEW source id must be nonempty text.")
                 continue
-            source_ids.add(source["id"])
+            source_ids.append(source["id"])
             if not isinstance(source["url"], str) or not source["url"].startswith("https://www.bls.gov/"):
                 errors.append(f"{source['id']}: source URL must be an official HTTPS BLS URL.")
             if not _is_text(source["supports"]):
                 errors.append(f"{source['id']}: source support description must be nonempty.")
             if source["retrievedAt"] != bundle["retrievedAt"]:
                 errors.append(f"{source['id']}: source research date must match the bundle.")
-    if source_ids != expected_source_ids:
+    if len(source_ids) != len(expected_source_ids) or set(source_ids) != expected_source_ids:
         errors.append("QCEW evidence bundle must contain the fixed BLS source set exactly once.")
 
     selection = bundle["dataSelection"]
@@ -309,7 +309,7 @@ def validate_bundle(bundle: Any) -> list[str]:
     if not isinstance(release_years, list):
         errors.append("QCEW evidence bundle releaseYears must be a list.")
     else:
-        seen_years: set[int] = set()
+        seen_years: list[int] = []
         for release_year in release_years:
             expected_release_year = {
                 "referenceYear",
@@ -322,10 +322,10 @@ def validate_bundle(bundle: Any) -> list[str]:
             if not _expect_fields(release_year, expected_release_year, "QCEW release year", errors):
                 continue
             year = release_year["referenceYear"]
-            if year not in FULL_DATA_DATES:
+            if type(year) is not int or year not in FULL_DATA_DATES:
                 errors.append("QCEW evidence bundle includes an unsupported reference year.")
                 continue
-            seen_years.add(year)
+            seen_years.append(year)
             if release_year["historicalDataArchiveUrl"] is not None or release_year["historicalDataSha256"] is not None:
                 errors.append(f"{year}: release timing cannot masquerade as a retained historical byte artifact.")
             if not _is_text(release_year["limitation"]):
@@ -369,7 +369,7 @@ def validate_bundle(bundle: Any) -> list[str]:
                     errors.append(f"{year}: final outcome availability must cite the BLS release calendar.")
                 if year == 2024 and (not isinstance(evidence_ids, list) or "one-data-release-notice" not in evidence_ids):
                     errors.append("2024: final outcome availability must cite the one-data-release notice.")
-        if seen_years != set(FULL_DATA_DATES):
+        if len(seen_years) != len(FULL_DATA_DATES) or set(seen_years) != set(FULL_DATA_DATES):
             errors.append("QCEW evidence bundle must cover each 2019-2024 reference year exactly once.")
 
     unresolved = bundle["unresolved"]
@@ -410,7 +410,11 @@ def _validate_qcew_evidence(evidence: Any, bundle: Any, errors: list[str]) -> No
             errors.append("qcew.release must retain the 2019-2024 coverage boundary.")
         if not _is_text(release["requirement"]) or not _is_text(release["cutoffPolicy"]):
             errors.append("qcew.release must retain its usage boundary.")
-        if not isinstance(release["sourceIds"], list) or not {"release-calendar", "technical-note", "revisions", "one-data-release-notice"}.issubset(release["sourceIds"]):
+        if (
+            not isinstance(release["sourceIds"], list)
+            or not all(isinstance(item, str) for item in release["sourceIds"])
+            or not {"release-calendar", "technical-note", "revisions", "one-data-release-notice"}.issubset(release["sourceIds"])
+        ):
             errors.append("qcew.release must cite its required BLS sources.")
     _validate_pending_group(evidence["vintage"], PENDING_EVIDENCE_FIELDS["vintage"], "qcew.vintage", errors)
     measures = evidence["measures"]
@@ -506,11 +510,16 @@ def validate_manifest(manifest: Any, index: Any, bundle: Any) -> list[str]:
     records = manifest["records"]
     if not isinstance(records, list):
         return errors + ["records must be a list."]
-    resources = {
-        resource.get("id"): resource
-        for resource in index.get("resources", [])
-        if isinstance(resource, dict) and isinstance(resource.get("id"), str)
-    } if isinstance(index, dict) else {}
+    index_resources = index.get("resources") if isinstance(index, dict) else None
+    resources = (
+        {
+            resource.get("id"): resource
+            for resource in index_resources
+            if isinstance(resource, dict) and isinstance(resource.get("id"), str)
+        }
+        if isinstance(index_resources, list)
+        else {}
+    )
     expected_record_fields = {
         "key",
         "catalogId",
@@ -531,14 +540,16 @@ def validate_manifest(manifest: Any, index: Any, bundle: Any) -> list[str]:
             errors.append("Each record must be an object.")
             continue
         key = record.get("key")
-        if key not in BASELINE_URLS:
+        if not isinstance(key, str) or key not in BASELINE_URLS:
             errors.append("Unknown baseline record key.")
             continue
         seen.append(key)
         if set(record) != expected_record_fields:
             errors.append(f"{key}: record fields are missing or unknown.")
-        resource = resources.get(record.get("catalogId"))
-        if not isinstance(resource, dict) or resource.get("source", {}).get("canonicalUrl") != BASELINE_URLS[key]:
+        catalog_id = record.get("catalogId")
+        resource = resources.get(catalog_id) if isinstance(catalog_id, str) else None
+        resource_source = resource.get("source") if isinstance(resource, dict) else None
+        if not isinstance(resource_source, dict) or resource_source.get("canonicalUrl") != BASELINE_URLS[key]:
             errors.append(f"{key}: catalogId must resolve to its canonical baseline source.")
         if record.get("canonicalUrl") != BASELINE_URLS[key]:
             errors.append(f"{key}: canonicalUrl must match its catalog source.")
